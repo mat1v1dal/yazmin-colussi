@@ -7,6 +7,12 @@ const CONTACTO = {
   linkedin: 'https://www.linkedin.com/',
 };
 
+// Galería: cada foto o video ocupa un lugar del álbum, en orden.
+// Subí los archivos a assets/galeria/ y agregalos así:
+//   { tipo: 'foto', src: 'assets/galeria/casamiento-1.jpg', titulo: 'Casamiento · montaje' },
+//   { tipo: 'video', src: 'assets/galeria/recital.mp4', poster: 'assets/galeria/recital.jpg', titulo: 'Recital · detrás de escena' },
+const GALERIA = [];
+
 const wa = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(CONTACTO.mensaje)}`;
 document.querySelectorAll('[data-wa]').forEach((a) => {
   a.href = wa;
@@ -33,6 +39,43 @@ document.querySelectorAll('[data-barcode]').forEach((el) => {
   }
   el.appendChild(frag);
 });
+
+// Galería: llena los lugares y abre el visor
+const visor = document.querySelector('.visor');
+const visorMedio = visor.querySelector('.visor-medio');
+const album = document.querySelector('.album');
+const tuyo = album.querySelector('.lugar-tuyo');
+const vacios = [...album.querySelectorAll('.lugar:not(.lugar-tuyo)')];
+GALERIA.forEach((item, i) => {
+  const li = vacios[i] || album.insertBefore(document.createElement('li'), tuyo);
+  li.className = 'lugar lugar-lleno';
+  li.dataset.tipo = item.tipo;
+  li.replaceChildren();
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', `Ver ${item.tipo === 'video' ? 'video' : 'foto'}: ${item.titulo}`);
+  const img = document.createElement('img');
+  img.src = item.tipo === 'video' ? item.poster : item.src;
+  img.alt = '';
+  img.loading = 'lazy';
+  b.append(img);
+  b.insertAdjacentHTML('beforeend', `<span class="lugar-num">${i + 1}</span><span class="lugar-tipo">${item.tipo === 'video' ? 'Video' : 'Foto'}</span><span class="lugar-pie"></span>`);
+  b.querySelector('.lugar-pie').textContent = item.titulo;
+  b.addEventListener('click', () => {
+    const m = document.createElement(item.tipo === 'video' ? 'video' : 'img');
+    m.src = item.src;
+    if (item.tipo === 'video') Object.assign(m, { controls: true, autoplay: true, playsInline: true, poster: item.poster || '' });
+    else m.alt = item.titulo;
+    visorMedio.replaceChildren(m);
+    visor.querySelector('.visor-pie').textContent = item.titulo;
+    visor.showModal();
+  });
+  li.append(b);
+});
+tuyo.querySelector('.lugar-num').textContent = album.children.length;
+visor.querySelector('.visor-cerrar').addEventListener('click', () => visor.close());
+visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+visor.addEventListener('close', () => visorMedio.replaceChildren());
 
 // Barra superior sólida al bajar
 const barra = document.querySelector('.barra');

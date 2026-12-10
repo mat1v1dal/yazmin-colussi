@@ -301,6 +301,21 @@ html.js .checklist li.ok .tilde { stroke-dashoffset: 0; }
 html.js .fantasma :is(path, circle, ellipse):not([stroke-dasharray]) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease); }
 html.js .lugar.visto .fantasma :is(path, circle, ellipse) { stroke-dashoffset: 0; }
 .lugar-pie { position: absolute; bottom: .8rem; left: 0; right: 0; text-align: center; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #5b6377; }
+.lugar-tipo { position: absolute; top: .75rem; right: .75rem; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: .2rem .5rem; border-radius: 4px; background: #c9cfdb; color: #2c3242; }
+.lugar[data-tipo="video"] .lugar-tipo { background: var(--tinta); color: var(--lima); }
+.lugar-lleno { border: 0; padding: 0; overflow: hidden; background: var(--tinta); }
+.lugar-lleno button { all: unset; cursor: pointer; position: absolute; inset: 0; border-radius: 10px; }
+.lugar-lleno button:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.lugar-lleno img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.lugar-lleno button:hover img { transform: scale(1.04); }
+.lugar-lleno .lugar-num, .lugar-lleno .lugar-pie { color: var(--pvc); text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+.lugar-lleno .lugar-pie { padding: 0 .8rem; }
+.visor { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 90vh; color: var(--pvc); }
+.visor::backdrop { background: rgb(14 14 17 / .9); }
+.visor-medio :is(img, video) { display: block; max-width: 100%; max-height: 78vh; border-radius: 12px; margin: 0 auto; }
+.visor-pie { margin-top: .8rem; text-align: center; font-weight: 700; }
+.visor-cerrar { display: block; margin: 0 0 .8rem auto; font: inherit; font-weight: 700; cursor: pointer; padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid var(--pvc); background: transparent; color: var(--pvc); }
+.visor-cerrar:hover { background: var(--pvc); color: var(--tinta); }
 .lugar-tuyo { border: 0; padding: 0; background: var(--azul); box-shadow: 0 16px 30px -16px rgb(20 24 40 / .6), 0 1px 0 rgb(255 255 255 / .4) inset; transition: transform .4s var(--ease); }
 .lugar-tuyo:hover { transform: translateY(-4px) rotate(-1deg); }
 .lugar-tuyo a { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.2rem; text-decoration: none; color: var(--pvc); border-radius: 10px; }
@@ -309,17 +324,28 @@ html.js .lugar.visto .fantasma :is(path, circle, ellipse) { stroke-dashoffset: 0
 .tuyo-texto { margin-top: .5rem; font-size: .9rem; }
 
 /* SOBRE MI */
-.sobre { padding: clamp(5rem, 9vw, 8rem) 0 0; }
+.sobre { padding: clamp(5rem, 9vw, 8rem) 0 0; overflow: hidden; }
 .sobre-intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.5rem 4rem; padding: 0 var(--pad); }
 .sobre-intro .titulo-seccion { grid-row: span 2; }
 .sobre-frase { font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem); font-weight: 600; font-stretch: 90%; line-height: 1.3; text-wrap: balance; max-width: 30ch; }
 .sobre-intro p:not(.sobre-frase) { color: #c9c6be; max-width: 60ch; }
-.ficha { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(3rem, 6vw, 5rem) var(--pad) 0; border-top: 1.5px solid var(--pvc); }
+/* PERFIL */
+.perfil { padding: clamp(5rem, 9vw, 8rem) var(--pad) clamp(4rem, 8vw, 6rem); }
+.perfil-cabeza { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.5rem 4rem; align-items: end; }
+.perfil-cabeza p { color: #c9c6be; max-width: 52ch; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); }
+.titular { margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1.5px solid var(--pvc); }
+.titular div { display: grid; grid-template-columns: minmax(10rem, .8fr) minmax(0, 1.2fr); gap: .4rem 4rem; padding: 1.1rem 0; border-bottom: 1.5px solid var(--borde); }
+.titular dt { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--lima); padding-top: .25rem; }
+.titular dd { font-size: clamp(1.05rem, 1rem + .4vw, 1.35rem); font-weight: 600; font-stretch: 90%; line-height: 1.35; max-width: 46ch; }
+.titular dd a { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; padding: .45rem .9rem; border: 1.5px solid var(--pvc); border-radius: 999px; font-size: 1rem; transition: background .25s, color .25s; }
+.titular dd a:hover { background: var(--pvc); color: var(--tinta); }
+.perfil-sub { margin-top: clamp(3rem, 6vw, 4.5rem); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); }
+.ficha { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1rem; border-top: 1.5px solid var(--pvc); }
 .ficha div { padding: 1.25rem 1.25rem 1.5rem 0; }
 .ficha div + div { padding-left: 1.25rem; border-left: 1.5px solid var(--borde); }
 .ficha dt { font-weight: 800; font-stretch: 80%; text-transform: uppercase; font-size: 1.05rem; line-height: 1.1; color: var(--lima); }
 .ficha dd { margin-top: .6rem; font-size: .92rem; color: #c9c6be; }
-.cinta-valores { margin-top: clamp(4rem, 8vw, 6rem); background: var(--naranja); color: var(--tinta); overflow: hidden; transform: rotate(-1.5deg); width: calc(100% + 2rem); margin-left: -1rem;
+.cinta-valores { margin: clamp(4rem, 8vw, 6rem) -1rem 2rem; background: var(--naranja); color: var(--tinta); overflow: hidden; transform: rotate(-1.5deg); width: calc(100% + 2rem);
   box-shadow: inset 0 6px 8px -6px rgb(0 0 0 / .35), inset 0 -6px 8px -6px rgb(0 0 0 / .35); }
 .cinta-valores-pista { display: flex; width: max-content; animation: cinta 40s linear infinite; }
 .cinta-valores-pista span { white-space: nowrap; font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); letter-spacing: .06em; padding: .7rem 0; }
@@ -383,7 +409,8 @@ html.js .lugar.visto .fantasma :is(path, circle, ellipse) { stroke-dashoffset: 0
   .dorso { grid-template-columns: 1fr; padding-top: 3.25rem; }
   .dorso .checklist, .condiciones { grid-column: 1; grid-row: auto; }
   .sello { width: 104px; height: 104px; font-size: .8rem; }
-  .galeria-cabeza, .sobre-intro { grid-template-columns: 1fr; }
+  .galeria-cabeza, .sobre-intro, .perfil-cabeza { grid-template-columns: 1fr; }
+  .titular div { grid-template-columns: 1fr; }
   .sobre-intro .titulo-seccion { grid-row: auto; }
   .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ficha { grid-template-columns: 1fr; }
