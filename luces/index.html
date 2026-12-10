@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yazmin Colussi · Organización de eventos</title>
+  <meta name="description" content="Organización de eventos sociales, conciertos, shows y espectáculos. Te escucho, propongo y te acompaño en cada etapa.">
+  <meta name="theme-color" content="#0b0a0d">
+  <link rel="stylesheet" href="../fonts.css">
+  <style>
+    :root {
+      --escena: #0b0a0d; --blanco: #fbf8f2; --ambar: #ffb000; --magenta: #ff2d8a; --cian: #00c2ff; --violeta: #5420d6; --lima: #b8f400;
+      --pad: clamp(1.25rem, 4vw, 4rem); --ease: cubic-bezier(.16, 1, .3, 1);
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; scrollbar-color: var(--magenta) var(--escena); }
+    body { margin: 0; background: var(--escena); color: var(--blanco); font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: clamp(1rem, .95rem + .3vw, 1.2rem); line-height: 1.5; caret-color: var(--ambar); }
+    ::selection { background: var(--ambar); color: var(--escena); }
+    h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+    ol, ul { list-style: none; padding: 0; }
+    a { color: inherit; text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; border-radius: 8px; }
+    .ico { display: inline-block; width: 1.15em; height: 1.15em; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; flex: none; }
+    .ico-wa { --m: url("../assets/icons/whatsapp.svg"); } .ico-ig { --m: url("../assets/icons/instagram.svg"); }
+    .ico-tt { --m: url("../assets/icons/tiktok.svg"); } .ico-li { --m: url("../assets/icons/linkedin.svg"); }
+    .saltar { position: absolute; left: 1rem; top: -4rem; background: var(--ambar); color: var(--escena); padding: .5rem 1rem; z-index: 99; }
+    .saltar:focus { top: 1rem; }
+    .gel-num { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+
+    .barra { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--pad); mix-blend-mode: difference; }
+    .marca { font-weight: 800; font-stretch: 75%; font-size: 1.3rem; text-decoration: none; text-transform: uppercase; }
+    .barra nav ul { display: flex; gap: 1.4rem; font-weight: 600; }
+    .barra nav a { text-decoration: none; }
+    .barra nav a:hover { text-decoration: underline; }
+    .wa { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-weight: 800; background: var(--ambar); color: var(--escena); padding: 1rem 1.5rem; border-radius: 999px; transition: transform .35s var(--ease), background .3s; }
+    .wa:hover { transform: translateY(-3px) rotate(-2deg); background: var(--blanco); }
+    .wa-fija { position: fixed; right: 1rem; bottom: 1rem; z-index: 45; padding: .9rem; box-shadow: 0 10px 30px -12px rgb(0 0 0 / .8); }
+
+    /* Escenario */
+    .escenario { position: relative; min-height: 100svh; overflow: hidden; display: grid; align-content: end; padding: 7rem var(--pad) clamp(2.5rem, 6vw, 4rem); isolation: isolate; }
+    .foco { position: absolute; width: 70vmax; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen; filter: blur(10px); opacity: .85; z-index: -1; pointer-events: none; }
+    .foco-1 { background: radial-gradient(circle, var(--magenta) 0, transparent 60%); left: -20vmax; top: -25vmax; animation: deriva1 14s ease-in-out infinite alternate; }
+    .foco-2 { background: radial-gradient(circle, var(--cian) 0, transparent 60%); right: -25vmax; top: -10vmax; animation: deriva2 17s ease-in-out infinite alternate; }
+    .foco-3 { background: radial-gradient(circle, var(--ambar) 0, transparent 60%); left: 20vw; bottom: -45vmax; animation: deriva3 12s ease-in-out infinite alternate; }
+    .foco-cursor { width: 38vmax; background: radial-gradient(circle, rgb(255 255 255 / .55) 0, transparent 60%); left: 0; top: 0; translate: -50% -50%; opacity: 0; transition: opacity .6s; }
+    .escenario:hover .foco-cursor { opacity: 1; }
+    @keyframes deriva1 { to { transform: translate(25vw, 20vh) scale(1.15); } }
+    @keyframes deriva2 { to { transform: translate(-30vw, 25vh) scale(.9); } }
+    @keyframes deriva3 { to { transform: translate(20vw, -20vh) scale(1.2); } }
+    h1 { font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(4rem, 1rem + 13vw, 15rem); line-height: .8; letter-spacing: -.035em; }
+    h1 span { display: block; }
+    h1 span:last-child { padding-left: clamp(1rem, 12vw, 14rem); }
+    .escenario-pie { margin-top: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; }
+    .escenario-pie p { max-width: 36ch; font-size: clamp(1.1rem, 1rem + .5vw, 1.45rem); line-height: 1.3; font-weight: 500; }
+
+    /* Secciones gel */
+    .gel { position: relative; padding: clamp(5rem, 10vw, 9rem) var(--pad); }
+    .gel h2 { font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(3rem, 1.2rem + 7vw, 8rem); line-height: .85; letter-spacing: -.03em; }
+    .gel-ambar { background: var(--ambar); color: var(--escena); }
+    .gel-violeta { background: var(--violeta); color: var(--blanco); }
+    .gel-magenta { background: var(--magenta); color: var(--escena); }
+    .sobre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+    .sobre .gel-num { grid-column: 1 / -1; }
+    .grande { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+    .sobre p + p { margin-top: 1.25rem; }
+    .valores { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .valores li { padding: .4rem .9rem; border: 2px solid currentColor; border-radius: 999px; font-weight: 700; }
+
+    .perfil-grid { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .perfil-grid > div { padding: 1.5rem; border-radius: 22px; background: rgb(255 255 255 / .1); }
+    .perfil-grid > div:first-child { grid-column: span 2; background: var(--blanco); color: var(--escena); }
+    .perfil-grid dt { font-weight: 800; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+    .perfil-grid dd { margin-top: .6rem; font-size: 1.1rem; }
+    .perfil-grid > div:first-child dd { font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); font-weight: 700; line-height: 1.15; }
+    .perfil-grid a { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; }
+
+    /* Muestrario de servicios */
+    .muestrario { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3rem; align-items: center; overflow: hidden; }
+    .muestrario p.bajada { margin-top: 1.5rem; max-width: 30ch; font-size: 1.2rem; }
+    .abanico { position: relative; height: clamp(420px, 48vw, 600px); }
+    .muestra {
+      --r: 0deg; position: absolute; left: 50%; bottom: 0; width: clamp(200px, 22vw, 290px); height: 88%;
+      margin-left: calc(clamp(200px, 22vw, 290px) / -2); transform-origin: 50% 92%; transform: rotate(0deg);
+      border-radius: 16px; padding: 1.25rem; color: var(--escena); background: var(--c);
+      box-shadow: 0 20px 40px -20px rgb(0 0 0 / .9); transition: transform 1.1s var(--ease);
+      display: flex; flex-direction: column;
+    }
+    .muestra::after { content: ""; position: absolute; left: 50%; bottom: 6%; width: 16px; height: 16px; translate: -50% 0; border-radius: 50%; background: var(--escena); box-shadow: inset 0 0 0 4px #9a9aa5; }
+    .abierto .muestra { transform: rotate(var(--r)); }
+    .muestra h3 { margin-top: auto; font-weight: 800; font-stretch: 80%; font-size: 1.6rem; line-height: 1; text-transform: uppercase; }
+    .muestra p { margin: .6rem 0 3rem; font-size: .95rem; line-height: 1.35; }
+    .muestra:hover { z-index: 9; }
+    .procesos { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .5rem; counter-reset: p; }
+    .procesos li { counter-increment: p; padding: .45rem .9rem; border-radius: 999px; background: rgb(255 255 255 / .1); font-weight: 600; }
+    .procesos li::before { content: counter(p) " · "; color: var(--ambar); }
+
+    /* Eventos */
+    .eventos { display: flex; gap: .75rem; margin-top: clamp(2.5rem, 5vw, 4rem); min-height: 60vh; }
+    .evento { flex: 1; border-radius: 26px; padding: clamp(1.25rem, 2.5vw, 2rem); color: var(--escena); background: var(--c); display: flex; flex-direction: column; justify-content: space-between; transition: flex 0.8s var(--ease); min-width: 0; }
+    .evento:hover, .evento:focus-within { flex: 1.8; }
+    .evento h3 { font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(1.9rem, .8rem + 2.4vw, 3.6rem); overflow-wrap: anywhere; line-height: .85; letter-spacing: -.02em; }
+    .evento .ej { font-weight: 700; margin-top: 1rem; }
+    .evento p:last-child { margin-top: .6rem; max-width: 34ch; }
+
+    /* Galería */
+    .galeria { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .g-item { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #19171d; }
+    .g-vacio { background: radial-gradient(120% 90% at 30% 10%, var(--c, var(--magenta)) 0, transparent 60%), #19171d; }
+    .g-item:nth-child(3n+2) { --c: var(--cian); translate: 0 2rem; }
+    .g-item:nth-child(3n) { --c: var(--ambar); }
+    .g-item button { all: unset; cursor: pointer; position: absolute; inset: 0; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .g-item button:hover img { transform: scale(1.05); }
+    .g-num { position: absolute; left: 1.1rem; top: 1rem; font-weight: 800; font-size: 1.1rem; }
+    .g-tipo { position: absolute; right: 1rem; top: 1rem; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; background: var(--blanco); color: var(--escena); padding: .25rem .6rem; border-radius: 999px; }
+    .g-titulo { position: absolute; left: 1.1rem; bottom: 2.4rem; font-weight: 800; font-stretch: 80%; font-size: clamp(1.4rem, 1rem + 1vw, 2rem); text-transform: uppercase; line-height: 1; }
+    .g-pronto { position: absolute; left: 1.1rem; bottom: 1rem; font-size: .85rem; opacity: .8; }
+    .g-item:not(.g-vacio) :is(.g-num, .g-titulo) { text-shadow: 0 2px 10px rgb(0 0 0 / .6); }
+    .visor { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); color: var(--blanco); }
+    .visor::backdrop { background: rgb(11 10 13 / .92); }
+    .visor :is(img, video) { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 16px; }
+    .visor p { margin-top: .8rem; text-align: center; font-weight: 700; }
+    .visor button { display: block; margin: 0 0 .8rem auto; font: inherit; font-weight: 700; color: var(--escena); background: var(--ambar); border: 0; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; }
+
+    /* Contacto */
+    .contacto h2 { font-size: clamp(2.8rem, .6rem + 9.5vw, 11rem); }
+    .contacto p { margin-top: 1.5rem; max-width: 34ch; font-size: 1.3rem; font-weight: 600; }
+    .contacto .wa { margin-top: 2rem; background: var(--escena); color: var(--blanco); font-size: 1.2rem; padding: 1.2rem 1.8rem; }
+    .contacto .wa:hover { background: var(--blanco); color: var(--escena); }
+    .redes { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+    .redes a { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem; border: 2px solid var(--escena); border-radius: 999px; text-decoration: none; font-weight: 700; transition: background .25s, color .25s; }
+    .redes a:hover { background: var(--escena); color: var(--magenta); }
+    footer { padding: 1.5rem var(--pad); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .barra nav { display: none; }
+      .sobre, .muestrario { grid-template-columns: 1fr; }
+      .perfil-grid { grid-template-columns: 1fr; }
+      .perfil-grid > div:first-child { grid-column: auto; }
+      .abanico { height: auto; display: grid; gap: .75rem; }
+      .muestra, .abierto .muestra { position: relative; left: auto; margin: 0; width: auto; height: auto; transform: none; }
+      .muestra::after { display: none; }
+      .muestra p { margin-bottom: 0; }
+      .eventos { flex-direction: column; min-height: 0; }
+      .evento { min-height: 15rem; }
+      .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g-item:nth-child(3n+2) { translate: none; }
+    }
+    @media (max-width: 520px) { .galeria { gap: .6rem; } .g-titulo { font-size: 1.15rem; bottom: 2rem; left: .8rem; } .g-pronto { left: .8rem; } .gel h2 { font-size: clamp(2.6rem, 1rem + 8vw, 4rem); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .foco { animation: none; }
+      .muestra, .evento { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <a class="marca" href="#">Yazmin Colussi</a>
+    <nav aria-label="Secciones"><ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#perfil">Perfil</a></li><li><a href="#servicios">Servicios</a></li>
+      <li><a href="#eventos">Eventos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#contacto">Contacto</a></li>
+    </ul></nav>
+  </header>
+  <a class="wa wa-fija" data-wa href="#contacto" aria-label="Escribime por WhatsApp"><span class="ico ico-wa" aria-hidden="true"></span></a>
+
+  <main id="contenido">
+    <section class="escenario" aria-labelledby="titulo">
+      <div class="foco foco-1" aria-hidden="true"></div>
+      <div class="foco foco-2" aria-hidden="true"></div>
+      <div class="foco foco-3" aria-hidden="true"></div>
+      <div class="foco foco-cursor" aria-hidden="true"></div>
+      <h1 id="titulo"><span>Yazmin</span><span>Colussi</span></h1>
+      <div class="escenario-pie">
+        <p>Organizo eventos sociales, conciertos, shows y espectáculos. Vos traés la idea; yo pongo las luces, los tiempos y cada detalle.</p>
+        <a class="wa" data-wa href="#contacto"><span class="ico ico-wa" aria-hidden="true"></span>Contame tu idea</a>
+      </div>
+    </section>
+
+    <section class="gel gel-ambar sobre" id="sobre-mi" aria-labelledby="t1">
+      <span class="gel-num">Gel 101 · Ámbar · Sobre mí</span>
+      <h2 id="t1">Hola, soy Yazmin</h2>
+      <div>
+        <p class="grande">Detrás de cada evento hay una idea, una expectativa y muchas emociones. Me apasiona formar parte de ese proceso.</p>
+        <p>Acompaño cada etapa hasta transformar la idea en una experiencia real, con tranquilidad y confianza. Me motiva crear espacios de encuentro, celebración y conexión.</p>
+        <ul class="valores" aria-label="Valores"><li>Profesionalismo</li><li>Lealtad</li><li>Puntualidad</li><li>Superación</li><li>Respeto</li><li>Honestidad</li><li>Confianza</li><li>Empatía</li></ul>
+      </div>
+    </section>
+
+    <section class="gel gel-violeta" id="perfil" aria-labelledby="t2">
+      <span class="gel-num">Gel 181 · Violeta · Perfil</span>
+      <h2 id="t2">Perfil profesional</h2>
+      <dl class="perfil-grid">
+        <div><dt>Especialidad</dt><dd>Eventos sociales, conciertos, shows y espectáculos.</dd></div>
+        <div><dt>Cómo trabajo</dt><dd>Escucho, propongo ideas, asesoro y evalúo alternativas para cada evento.</dd></div>
+        <div><dt>Fortalezas</dt><dd>Organización, compromiso, perseverancia, atención al detalle, paciencia y observación.</dd></div>
+        <div><dt>Formación</dt><dd>Formación continua en montaje y producción de espectáculos, planificación técnica, logística y coordinación.</dd></div>
+        <div><dt>Trabajo en red</dt><dd>Productoras, organizadores independientes, proveedores y salones.</dd></div>
+        <div><dt>Contacto profesional</dt><dd><a data-red="linkedin" href="#"><span class="ico ico-li" aria-hidden="true"></span>LinkedIn</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="gel muestrario" id="servicios" aria-labelledby="t3">
+      <div>
+        <span class="gel-num">Muestrario · Servicios</span>
+        <h2 id="t3">Lo que hago por tu evento</h2>
+        <p class="bajada">Seis servicios, un mismo cuidado de punta a punta.</p>
+        <ol class="procesos" aria-label="Proceso"><li>Escucho</li><li>Propongo</li><li>Planifico</li><li>Monto</li><li>Vos disfrutás</li></ol>
+      </div>
+      <ul class="abanico">
+        <li class="muestra" style="--c: var(--cian); --r: -38deg"><span class="gel-num">N.º 1</span><h3>Escucha</h3><p>Qué querés transmitir y qué esperás de tu evento.</p></li>
+        <li class="muestra" style="--c: var(--lima); --r: -23deg"><span class="gel-num">N.º 2</span><h3>Ideas</h3><p>Mi mirada profesional y distintas alternativas.</p></li>
+        <li class="muestra" style="--c: var(--ambar); --r: -8deg"><span class="gel-num">N.º 3</span><h3>Asesoramiento</h3><p>Evaluamos juntos cada opción hasta encontrar la indicada.</p></li>
+        <li class="muestra" style="--c: var(--magenta); --r: 7deg"><span class="gel-num">N.º 4</span><h3>Planificación</h3><p>Tiempos, tareas y proveedores ordenados.</p></li>
+        <li class="muestra" style="--c: #ff7a3d; --r: 22deg"><span class="gel-num">N.º 5</span><h3>Coordinación</h3><p>El montaje y el día del evento, hasta el final.</p></li>
+        <li class="muestra" style="--c: var(--blanco); --r: 37deg"><span class="gel-num">N.º 6</span><h3>Detalles</h3><p>Reviso todo: lo chico marca la diferencia.</p></li>
+      </ul>
+    </section>
+
+    <section class="gel" id="eventos" aria-labelledby="t4">
+      <span class="gel-num">Tres colores · Eventos</span>
+      <h2 id="t4">Tipos de eventos</h2>
+      <ul class="eventos">
+        <li class="evento" style="--c: var(--ambar)" tabindex="0"><h3>Sociales</h3><div><p class="ej">Cumpleaños · casamientos · quinces · aniversarios</p><p>Momentos importantes de tu vida, pensados para que se recuerden.</p></div></li>
+        <li class="evento" style="--c: var(--cian)" tabindex="0"><h3>Conciertos</h3><div><p class="ej">Recitales · fechas en vivo · bandas</p><p>Planificación, logística y coordinación para que todo llegue a horario.</p></div></li>
+        <li class="evento" style="--c: var(--magenta)" tabindex="0"><h3>Shows y espectáculos</h3><div><p class="ej">Espectáculos · puestas · funciones</p><p>Montaje, tiempos y equipo alineados detrás de escena.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="gel" id="galeria" aria-labelledby="t5">
+      <span class="gel-num">Proyectos · Galería</span>
+      <h2 id="t5">Fotos y videos</h2>
+      <p style="margin-top:1.25rem;max-width:52ch">Proyectos realizados: el armado, los detalles y el resultado. Más detrás de escena en <a data-red="instagram" href="#">Instagram</a> y <a data-red="tiktok" href="#">TikTok</a>.</p>
+      <ol class="galeria" data-galeria></ol>
+    </section>
+
+    <section class="gel gel-magenta contacto" id="contacto" aria-labelledby="t6">
+      <span class="gel-num">Gel 332 · Magenta · Contacto</span>
+      <h2 id="t6">Encendamos tu idea</h2>
+      <p>Escribime y contame qué evento imaginás. Charlamos sin compromiso.</p>
+      <a class="wa" data-wa href="#"><span class="ico ico-wa" aria-hidden="true"></span>Escribime por WhatsApp</a>
+      <ul class="redes">
+        <li><a data-red="instagram" href="#"><span class="ico ico-ig" aria-hidden="true"></span>Instagram</a></li>
+        <li><a data-red="tiktok" href="#"><span class="ico ico-tt" aria-hidden="true"></span>TikTok</a></li>
+        <li><a data-red="linkedin" href="#"><span class="ico ico-li" aria-hidden="true"></span>LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><span>Yazmin Colussi · Organización de eventos</span><a href="../propuestas/">Otras propuestas</a><span>© <span data-anio>2026</span></span></footer>
+
+  <dialog class="visor" data-visor aria-label="Galería">
+    <button type="button" data-visor-cerrar>Cerrar</button>
+    <div data-visor-medio></div>
+    <p data-visor-pie></p>
+  </dialog>
+
+  <script src="../datos.js"></script>
+  <script>
+    // El foco blanco sigue al puntero sobre el escenario
+    const esc = document.querySelector('.escenario'), foco = document.querySelector('.foco-cursor');
+    esc.addEventListener('pointermove', (e) => {
+      const r = esc.getBoundingClientRect();
+      foco.style.left = `${e.clientX - r.left}px`; foco.style.top = `${e.clientY - r.top}px`;
+    });
+    // El muestrario se abre en abanico al entrar
+    const ab = document.querySelector('.abanico');
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ab.classList.add('abierto'); o.disconnect(); } }, { threshold: .35 }).observe(ab);
+  </script>
+</body>
+</html>

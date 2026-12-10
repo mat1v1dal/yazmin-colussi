@@ -1,31 +1,3 @@
-// Datos de contacto: completar con los reales antes de publicar.
-const CONTACTO = {
-  whatsapp: '5490000000000', // formato internacional sin + ni espacios
-  mensaje: 'Hola Yazmin, tengo una idea para un evento y me gustaría charlarla.',
-  instagram: 'https://www.instagram.com/',
-  tiktok: 'https://www.tiktok.com/',
-  linkedin: 'https://www.linkedin.com/',
-};
-
-// Galería: cada foto o video ocupa un lugar del álbum, en orden.
-// Subí los archivos a assets/galeria/ y agregalos así:
-//   { tipo: 'foto', src: 'assets/galeria/casamiento-1.jpg', titulo: 'Casamiento · montaje' },
-//   { tipo: 'video', src: 'assets/galeria/recital.mp4', poster: 'assets/galeria/recital.jpg', titulo: 'Recital · detrás de escena' },
-const GALERIA = [];
-
-const wa = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(CONTACTO.mensaje)}`;
-document.querySelectorAll('[data-wa]').forEach((a) => {
-  a.href = wa;
-  a.target = '_blank';
-  a.rel = 'noopener';
-});
-document.querySelectorAll('[data-red]').forEach((a) => {
-  a.href = CONTACTO[a.dataset.red];
-  a.target = '_blank';
-  a.rel = 'noopener';
-});
-document.querySelectorAll('[data-anio]').forEach((n) => { n.textContent = new Date().getFullYear(); });
-
 // Código de barras determinístico a partir del texto
 document.querySelectorAll('[data-barcode]').forEach((el) => {
   const txt = el.dataset.barcode;
@@ -55,7 +27,7 @@ GALERIA.forEach((item, i) => {
   b.type = 'button';
   b.setAttribute('aria-label', `Ver ${item.tipo === 'video' ? 'video' : 'foto'}: ${item.titulo}`);
   const img = document.createElement('img');
-  img.src = item.tipo === 'video' ? item.poster : item.src;
+  img.src = enRaiz(item.tipo === 'video' ? item.poster : item.src);
   img.alt = '';
   img.loading = 'lazy';
   b.append(img);
@@ -63,8 +35,8 @@ GALERIA.forEach((item, i) => {
   b.querySelector('.lugar-pie').textContent = item.titulo;
   b.addEventListener('click', () => {
     const m = document.createElement(item.tipo === 'video' ? 'video' : 'img');
-    m.src = item.src;
-    if (item.tipo === 'video') Object.assign(m, { controls: true, autoplay: true, playsInline: true, poster: item.poster || '' });
+    m.src = enRaiz(item.src);
+    if (item.tipo === 'video') Object.assign(m, { controls: true, autoplay: true, playsInline: true, poster: enRaiz(item.poster) });
     else m.alt = item.titulo;
     visorMedio.replaceChildren(m);
     visor.querySelector('.visor-pie').textContent = item.titulo;

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yazmin Colussi · Organización de eventos</title>
+  <meta name="description" content="Organización de eventos sociales, conciertos, shows y espectáculos. Planificación, asesoramiento y coordinación de punta a punta.">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="stylesheet" href="../fonts.css">
+  <style>
+    :root {
+      --papel: #f7f7f4; --papel-2: #eeeeea; --tinta: #141414; --gris: #5f5f5a; --linea: #d6d6cf;
+      --cue: #0b7a55; --cue-fondo: #dff0e7;
+      --pad: clamp(1.25rem, 4vw, 3.5rem); --ease: cubic-bezier(.16, 1, .3, 1);
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; overflow-x: clip; scrollbar-color: var(--tinta) var(--papel); }
+    body { margin: 0; background: var(--papel); color: var(--tinta); font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: clamp(1rem, .96rem + .2vw, 1.125rem); line-height: 1.55; caret-color: var(--cue); }
+    ::selection { background: var(--cue); color: var(--papel); }
+    h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+    ol, ul { list-style: none; padding: 0; }
+    a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 2px solid var(--cue); outline-offset: 3px; border-radius: 4px; }
+    .ico { display: inline-block; width: 1.1em; height: 1.1em; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; flex: none; }
+    .ico-wa { --m: url("../assets/icons/whatsapp.svg"); } .ico-ig { --m: url("../assets/icons/instagram.svg"); }
+    .ico-tt { --m: url("../assets/icons/tiktok.svg"); } .ico-li { --m: url("../assets/icons/linkedin.svg"); }
+    .saltar { position: absolute; left: 1rem; top: -4rem; background: var(--tinta); color: var(--papel); padding: .5rem 1rem; z-index: 99; }
+    .saltar:focus { top: 1rem; }
+
+    .barra { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem var(--pad); background: rgb(247 247 244 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+    .marca { font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+    .barra nav ul { display: flex; gap: 1.6rem; font-size: .92rem; }
+    .barra nav a { text-decoration: none; color: var(--gris); transition: color .2s; }
+    .barra nav a:hover { color: var(--tinta); }
+    .boton { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-weight: 600; background: var(--tinta); color: var(--papel); padding: .8rem 1.2rem; border-radius: 6px; transition: background .25s; }
+    .boton:hover { background: var(--cue); }
+    .boton-chico { padding: .55rem .9rem; font-size: .9rem; }
+
+    /* Portada */
+    .portada { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 6rem); padding: clamp(3.5rem, 8vw, 7rem) var(--pad) clamp(3rem, 6vw, 5rem); align-items: end; }
+    h1 { font-weight: 700; font-size: clamp(3.2rem, 1.4rem + 7vw, 7.5rem); line-height: .92; letter-spacing: -.04em; }
+    .portada-rol { margin-top: 1.25rem; font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); font-weight: 500; }
+    .portada-texto { margin-top: 1rem; max-width: 46ch; color: var(--gris); }
+    .portada .acciones { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+    .hoja { border: 1px solid var(--tinta); background: #fff; }
+    .hoja-cabeza { display: flex; justify-content: space-between; padding: .7rem 1rem; border-bottom: 1px solid var(--tinta); font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+    .hoja ol li { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: 1rem; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid var(--linea); font-size: .95rem; }
+    .hoja ol li:last-child { border-bottom: 0; }
+    .tc { font-family: var(--mono); font-size: .82rem; color: var(--gris); font-variant-numeric: tabular-nums; }
+    .estado { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; padding: .2rem .45rem; border: 1px solid var(--linea); color: var(--gris); transition: background .4s var(--ease), color .4s, border-color .4s; }
+    .go .estado, li.go > .estado { background: var(--cue); border-color: var(--cue); color: #fff; }
+
+    /* Cues (secciones) */
+    .cue { display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); padding: clamp(3.5rem, 7vw, 6rem) var(--pad); border-top: 1px solid var(--tinta); }
+    .riel { position: sticky; top: 5.5rem; align-self: start; display: grid; gap: .6rem; }
+    .riel .q { font-family: var(--mono); font-size: .8rem; color: var(--gris); }
+    .riel .estado { justify-self: start; }
+    h2 { font-weight: 700; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); line-height: 1; letter-spacing: -.03em; max-width: 18ch; text-wrap: balance; }
+    .lead { margin-top: 1.5rem; font-size: clamp(1.2rem, 1rem + .8vw, 1.65rem); line-height: 1.35; max-width: 36ch; text-wrap: pretty; }
+    .cuerpo { margin-top: 1rem; color: var(--gris); max-width: 62ch; }
+    .valores { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .valores li { border: 1px solid var(--linea); padding: .35rem .75rem; border-radius: 99px; font-size: .9rem; }
+
+    .tabla { margin-top: 2rem; border-top: 1px solid var(--tinta); }
+    .tabla > div { display: grid; grid-template-columns: minmax(9rem, .7fr) minmax(0, 1.3fr); gap: .4rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--linea); }
+    .tabla dt { font-weight: 600; }
+    .tabla dd { color: var(--gris); max-width: 52ch; }
+    .tabla dd a { color: var(--tinta); font-weight: 600; display: inline-flex; gap: .4rem; align-items: center; }
+
+    .servicios { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; counter-reset: s; }
+    .servicios li { padding: 1.1rem 0; border-top: 1px solid var(--linea); display: grid; grid-template-columns: 2.5rem 1fr; counter-increment: s; }
+    .servicios li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: .8rem; color: var(--cue); padding-top: .2rem; }
+    .servicios strong { display: block; font-weight: 600; }
+    .servicios span { color: var(--gris); }
+    .linea-proceso { margin-top: 3rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--tinta); }
+    .linea-proceso li { padding: 1rem; border-left: 1px solid var(--linea); }
+    .linea-proceso li:first-child { border-left: 0; }
+    .linea-proceso .tc { display: block; margin-bottom: .4rem; }
+    .linea-proceso strong { font-weight: 600; }
+
+    .eventos { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--tinta); }
+    .eventos li { padding: 1.5rem 1.5rem 1.5rem 0; }
+    .eventos li + li { padding-left: 1.5rem; border-left: 1px solid var(--linea); }
+    .eventos h3 { font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -.02em; line-height: 1.05; }
+    .eventos .ej { margin-top: .6rem; font-family: var(--mono); font-size: .78rem; color: var(--cue); }
+    .eventos p:last-child { margin-top: .8rem; color: var(--gris); }
+
+    .galeria-texto { margin-top: 1rem; color: var(--gris); max-width: 60ch; }
+    .galeria { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .g-item { position: relative; aspect-ratio: 4 / 3; background: var(--papel-2); border: 1px solid var(--linea); overflow: hidden; }
+    .g-item button { all: unset; cursor: pointer; position: absolute; inset: 0; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .g-item button:hover img { transform: scale(1.03); }
+    .g-num, .g-tipo { position: absolute; top: .75rem; font-family: var(--mono); font-size: .75rem; }
+    .g-num { left: .9rem; color: var(--gris); }
+    .g-tipo { right: .9rem; padding: .15rem .45rem; border: 1px solid currentColor; color: var(--gris); }
+    .g-item[data-tipo="video"] .g-tipo { color: var(--cue); }
+    .g-titulo { position: absolute; left: .9rem; bottom: .8rem; font-weight: 600; }
+    .g-pronto { position: absolute; right: .9rem; bottom: .85rem; font-family: var(--mono); font-size: .72rem; color: var(--gris); }
+    .g-item:not(.g-vacio) :is(.g-num, .g-titulo, .g-tipo) { color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .5); }
+    .visor { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); }
+    .visor::backdrop { background: rgb(20 20 20 / .88); }
+    .visor :is(img, video) { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+    .visor p { margin-top: .7rem; color: #fff; text-align: center; }
+    .visor button { display: block; margin: 0 0 .7rem auto; font: inherit; color: #fff; background: none; border: 1px solid #fff; padding: .4rem .9rem; cursor: pointer; }
+
+    .contacto h2 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.5rem); max-width: 14ch; }
+    .contacto .acciones { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .redes a { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; padding: .8rem 1.1rem; border: 1px solid var(--tinta); border-radius: 6px; font-weight: 500; transition: background .2s, color .2s; }
+    .redes a:hover { background: var(--tinta); color: var(--papel); }
+    .redes { display: flex; flex-wrap: wrap; gap: .75rem; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.5rem var(--pad); border-top: 1px solid var(--tinta); font-family: var(--mono); font-size: .78rem; color: var(--gris); }
+    .flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; display: none; }
+
+    @media (max-width: 960px) {
+      .barra nav { display: none; }
+      .portada, .cue { grid-template-columns: 1fr; }
+      .riel { position: static; grid-auto-flow: column; justify-content: start; align-items: center; gap: 1rem; }
+      .servicios, .eventos { grid-template-columns: 1fr; }
+      .eventos li, .eventos li + li { padding: 1.25rem 0; border-left: 0; border-bottom: 1px solid var(--linea); }
+      .linea-proceso { grid-template-columns: 1fr; }
+      .linea-proceso li { border-left: 0; border-top: 1px solid var(--linea); }
+      .linea-proceso li:first-child { border-top: 0; }
+      .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tabla > div { grid-template-columns: 1fr; }
+      .flotante { display: inline-flex; }
+    }
+    @media (max-width: 520px) { .galeria { grid-template-columns: 1fr; } .barra .boton-chico span:last-child { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <a class="marca" href="#">Yazmin Colussi</a>
+    <nav aria-label="Secciones"><ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#perfil">Perfil</a></li><li><a href="#servicios">Servicios</a></li>
+      <li><a href="#eventos">Eventos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#contacto">Contacto</a></li>
+    </ul></nav>
+    <a class="boton boton-chico" data-wa href="#contacto"><span class="ico ico-wa" aria-hidden="true"></span><span>WhatsApp</span></a>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <div>
+        <h1>Yazmin Colussi</h1>
+        <p class="portada-rol">Organización de eventos sociales, conciertos, shows y espectáculos.</p>
+        <p class="portada-texto">Te escucho, propongo alternativas y coordino cada etapa para que tu evento salga como lo imaginaste y vos puedas disfrutarlo con tranquilidad.</p>
+        <div class="acciones">
+          <a class="boton" data-wa href="#contacto"><span class="ico ico-wa" aria-hidden="true"></span>Escribime por WhatsApp</a>
+          <a href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hoja" aria-label="Hoja de ruta de un evento">
+        <div class="hoja-cabeza"><span>Hoja de ruta</span><span>Tu evento</span></div>
+        <ol>
+          <li><span class="tc">00:00</span><span>Escucho tu idea</span><span class="estado">GO</span></li>
+          <li><span class="tc">00:10</span><span>Propongo alternativas</span><span class="estado">STBY</span></li>
+          <li><span class="tc">00:25</span><span>Planifico tiempos y tareas</span><span class="estado">STBY</span></li>
+          <li><span class="tc">00:40</span><span>Coordino el montaje</span><span class="estado">STBY</span></li>
+          <li><span class="tc">01:00</span><span>Vos disfrutás</span><span class="estado">STBY</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cue" id="sobre-mi" aria-labelledby="t1">
+      <div class="riel"><span class="q">Q1 · 00:00</span><span class="estado">STBY</span></div>
+      <div>
+        <h2 id="t1">Sobre mí</h2>
+        <p class="lead">Detrás de cada evento hay una idea, una expectativa y muchas emociones. Me apasiona formar parte de ese proceso.</p>
+        <p class="cuerpo">Acompaño cada etapa hasta transformar la idea en una experiencia real. Quiero que durante todo el proceso sientas tranquilidad y confianza. Me motiva crear espacios de encuentro, celebración y conexión, y estar en los momentos importantes de quienes confían en mi trabajo.</p>
+        <ul class="valores" aria-label="Valores">
+          <li>Profesionalismo</li><li>Lealtad</li><li>Puntualidad</li><li>Superación</li><li>Respeto</li><li>Honestidad</li><li>Confianza</li><li>Empatía</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cue" id="perfil" aria-labelledby="t2">
+      <div class="riel"><span class="q">Q2 · 00:05</span><span class="estado">STBY</span></div>
+      <div>
+        <h2 id="t2">Perfil profesional</h2>
+        <dl class="tabla">
+          <div><dt>Especialidad</dt><dd>Eventos sociales, conciertos, shows y espectáculos.</dd></div>
+          <div><dt>Cómo trabajo</dt><dd>Escucho, propongo ideas, asesoro y evalúo alternativas hasta encontrar la solución que se adapta a cada evento.</dd></div>
+          <div><dt>Fortalezas</dt><dd>Organización, compromiso, perseverancia, atención al detalle, paciencia y observación.</dd></div>
+          <div><dt>Formación</dt><dd>Formación continua en montaje y producción de espectáculos, planificación técnica, logística y coordinación.</dd></div>
+          <div><dt>Trabajo en red</dt><dd>Con productoras, organizadores independientes, proveedores y salones o espacios para eventos.</dd></div>
+          <div><dt>Contacto profesional</dt><dd><a data-red="linkedin" href="#"><span class="ico ico-li" aria-hidden="true"></span>LinkedIn</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cue" id="servicios" aria-labelledby="t3">
+      <div class="riel"><span class="q">Q3 · 00:10</span><span class="estado">STBY</span></div>
+      <div>
+        <h2 id="t3">Servicios</h2>
+        <ol class="servicios">
+          <li><div><strong>Escucha inicial</strong><span>Qué querés transmitir y qué esperás de tu evento.</span></div></li>
+          <li><div><strong>Propuesta de ideas</strong><span>Mi mirada profesional y distintas alternativas para tu caso.</span></div></li>
+          <li><div><strong>Asesoramiento</strong><span>Evaluamos juntos cada opción hasta encontrar la indicada.</span></div></li>
+          <li><div><strong>Planificación</strong><span>Tiempos, tareas y proveedores ordenados antes de empezar.</span></div></li>
+          <li><div><strong>Coordinación del montaje y el día</strong><span>Estoy hasta el final, resolviendo lo que haga falta.</span></div></li>
+          <li><div><strong>Atención al detalle</strong><span>Reviso todo: las cosas chicas marcan la diferencia.</span></div></li>
+        </ol>
+        <ol class="linea-proceso" aria-label="Proceso de trabajo">
+          <li><span class="tc">01</span><strong>Escucho</strong></li>
+          <li><span class="tc">02</span><strong>Propongo</strong></li>
+          <li><span class="tc">03</span><strong>Planifico</strong></li>
+          <li><span class="tc">04</span><strong>Monto</strong></li>
+          <li><span class="tc">05</span><strong>Vos disfrutás</strong></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cue" id="eventos" aria-labelledby="t4">
+      <div class="riel"><span class="q">Q4 · 00:25</span><span class="estado">STBY</span></div>
+      <div>
+        <h2 id="t4">Tipos de eventos</h2>
+        <ul class="eventos">
+          <li><h3>Eventos sociales</h3><p class="ej">Cumpleaños · casamientos · quinces · aniversarios</p><p>Momentos importantes de tu vida, pensados para que se recuerden.</p></li>
+          <li><h3>Conciertos</h3><p class="ej">Recitales · fechas en vivo · bandas</p><p>Planificación, logística y coordinación para que todo llegue a horario.</p></li>
+          <li><h3>Shows y espectáculos</h3><p class="ej">Espectáculos · puestas · funciones</p><p>Montaje, tiempos y equipo alineados detrás de escena.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cue" id="galeria" aria-labelledby="t5">
+      <div class="riel"><span class="q">Q5 · 00:40</span><span class="estado">STBY</span></div>
+      <div>
+        <h2 id="t5">Galería</h2>
+        <p class="galeria-texto">Fotos y videos de proyectos realizados: el armado, los detalles y el resultado. Más detrás de escena en <a data-red="instagram" href="#">Instagram</a> y <a data-red="tiktok" href="#">TikTok</a>.</p>
+        <ol class="galeria" data-galeria></ol>
+      </div>
+    </section>
+
+    <section class="cue contacto" id="contacto" aria-labelledby="t6">
+      <div class="riel"><span class="q">Q6 · 01:00</span><span class="estado">STBY</span></div>
+      <div>
+        <h2 id="t6">¿Tenés una idea? Escribime.</h2>
+        <p class="cuerpo">Contame qué evento imaginás y charlamos sin compromiso.</p>
+        <div class="acciones">
+          <a class="boton" data-wa href="#"><span class="ico ico-wa" aria-hidden="true"></span>Escribime por WhatsApp</a>
+          <ul class="redes">
+            <li><a data-red="instagram" href="#"><span class="ico ico-ig" aria-hidden="true"></span>Instagram</a></li>
+            <li><a data-red="tiktok" href="#"><span class="ico ico-tt" aria-hidden="true"></span>TikTok</a></li>
+            <li><a data-red="linkedin" href="#"><span class="ico ico-li" aria-hidden="true"></span>LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Yazmin Colussi · Organización de eventos</span><a href="../propuestas/">Otras propuestas</a><span>© <span data-anio>2026</span></span></footer>
+  <a class="boton flotante" data-wa href="#contacto" aria-label="Escribime por WhatsApp"><span class="ico ico-wa" aria-hidden="true"></span></a>
+
+  <dialog class="visor" data-visor aria-label="Galería">
+    <button type="button" data-visor-cerrar>Cerrar</button>
+    <div data-visor-medio></div>
+    <p data-visor-pie></p>
+  </dialog>
+
+  <script src="../datos.js"></script>
+  <script>
+    // Cada sección pasa de STBY a GO al entrar, y la hoja de ruta de la portada se dispara en secuencia
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const est = e.target.querySelector('.riel .estado');
+      e.target.classList.add('go'); est.textContent = 'GO'; io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -40% 0px' });
+    document.querySelectorAll('.cue').forEach((c) => io.observe(c));
+    const filas = [...document.querySelectorAll('.hoja li')];
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    filas.forEach((li, i) => setTimeout(() => {
+      li.classList.add('go'); li.querySelector('.estado').textContent = 'GO';
+    }, quieto ? 0 : 400 + i * 550));
+  </script>
+</body>
+</html>

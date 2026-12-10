@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propuestas de sitio · Yazmin Colussi</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../fonts.css">
+  <style>
+    :root { --fondo: #f4f4f1; --tinta: #161616; --gris: #5e5e59; --linea: #d8d8d1; --pad: clamp(1.25rem, 4vw, 3.5rem); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: "Schibsted Grotesk", system-ui, sans-serif; line-height: 1.5; }
+    h1, h2, p, ol { margin: 0; }
+    ol { list-style: none; padding: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; border-radius: 6px; }
+    header { padding: clamp(3rem, 7vw, 6rem) var(--pad) 2rem; max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: clamp(2.4rem, 1.4rem + 4vw, 4.5rem); line-height: 1; letter-spacing: -.035em; }
+    header p { margin-top: 1rem; color: var(--gris); max-width: 58ch; font-size: 1.1rem; }
+    .escala { margin-top: 2.5rem; display: flex; justify-content: space-between; font-size: .85rem; color: var(--gris); border-top: 1px solid var(--tinta); padding-top: .6rem; }
+    .lista { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad) 5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .lista a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: #fff; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+    .lista a:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -22px rgb(0 0 0 / .45); }
+    .muestra { aspect-ratio: 4 / 3; display: grid; place-items: end start; padding: 1rem; }
+    .muestra span { font-size: 1.9rem; line-height: .95; }
+    .info { padding: 1.1rem 1.1rem 1.3rem; display: grid; gap: .5rem; flex: 1; }
+    .tono { font-size: .8rem; font-weight: 600; color: var(--gris); }
+    h2 { font-size: 1.3rem; letter-spacing: -.01em; }
+    .info p { color: var(--gris); font-size: .95rem; }
+    .ver { margin-top: auto; font-weight: 600; padding-top: .5rem; }
+    .m-guion { background: #f7f7f4; border-bottom: 1px solid var(--linea); color: #141414; }
+    .m-guion span { font-family: "Schibsted Grotesk"; font-weight: 700; letter-spacing: -.04em; }
+    .m-entrada { background: #10302a; }
+    .m-entrada span { font-family: "Bodoni Moda"; font-weight: 600; color: #10302a; background: #f6d8d0; padding: .5rem .8rem; border-radius: 8px; }
+    .m-credencial { background: #0e0e11; }
+    .m-credencial span { font-family: "Archivo"; font-weight: 900; font-stretch: 68%; text-transform: uppercase; color: #121216; background: #ff5a1f; padding: .4rem .6rem; border-radius: 6px; }
+    .m-luces { background: radial-gradient(circle at 20% 20%, #ff2d8a, transparent 55%), radial-gradient(circle at 85% 30%, #00c2ff, transparent 50%), radial-gradient(circle at 50% 100%, #ffb000, transparent 55%), #0b0a0d; }
+    .m-luces span { font-family: "Bricolage Grotesque"; font-weight: 800; font-stretch: 75%; text-transform: uppercase; color: #fbf8f2; font-size: 2.4rem; }
+    @media (max-width: 1000px) { .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .lista { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cuatro propuestas para tu sitio</h1>
+    <p>Las cuatro tienen la misma información: sobre mí, perfil profesional, servicios, tipos de eventos, galería de fotos y videos, redes y WhatsApp. Cambia el estilo, de más serio a más creativo.</p>
+    <div class="escala" aria-hidden="true"><span>Más seria</span><span>Combinada</span><span>Más creativa</span></div>
+  </header>
+  <ol class="lista">
+    <li><a href="../guion/">
+      <div class="muestra m-guion"><span>Yazmin<br>Colussi</span></div>
+      <div class="info"><span class="tono">Seria</span><h2>Guion técnico</h2><p>Limpia y ordenada como una hoja de ruta de producción. Cada sección es un paso del evento que pasa de «en espera» a «en marcha».</p><span class="ver">Ver propuesta →</span></div>
+    </a></li>
+    <li><a href="../entrada/">
+      <div class="muestra m-entrada"><span>Admite uno</span></div>
+      <div class="info"><span class="tono">Combinada, más elegante</span><h2>Entrada</h2><p>Cada sección es una entrada con su talón. Tipografía clásica con un guiño de recital; el talón se corta al bajar.</p><span class="ver">Ver propuesta →</span></div>
+    </a></li>
+    <li><a href="../">
+      <div class="muestra m-credencial"><span>All access</span></div>
+      <div class="info"><span class="tono">Combinada, más audaz</span><h2>Credencial de backstage</h2><p>Una credencial que se balancea en su cinta, pulseras de festival por tipo de evento y un álbum para la galería.</p><span class="ver">Ver propuesta →</span></div>
+    </a></li>
+    <li><a href="../luces/">
+      <div class="muestra m-luces"><span>Luces</span></div>
+      <div class="info"><span class="tono">Creativa</span><h2>Luces de escenario</h2><p>Focos de colores que se mueven y siguen el puntero, secciones de color pleno y los servicios como un muestrario que se abre en abanico.</p><span class="ver">Ver propuesta →</span></div>
+    </a></li>
+  </ol>
+</body>
+</html>
